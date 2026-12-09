@@ -72,7 +72,7 @@ All templates and prompts have been anonymised to protect the privacy of the par
 |---|---|---|---|
 | 1. Rule-based check-ins | 2024–25 | Students in lower secondary (ESO), vocational and adult education | WhatsApp messages with numbered options. Answers that showed a need opened a request to a tutor, counsellor, psychologist or nurse. |
 | 2. AI student agents | Spring 2025 pilot (5 schools, 363 students), continued 2025–26 | Students aged 14+ and adult learners | Each school co-designed a GPT-4o-based agent: its scope, limits, documents and referral pathways. Students were invited through 3–4 nudge messages per semester. |
-| 3. AI teacher assistant | 2026 | Teaching staff of 2 schools | An assistant that answers questions about timetables, regulations, calendars and procedures from school documents. |
+| 3. AI teacher assistant | 2026 | Teaching staff of one school | An assistant that answers questions about timetables, regulations, calendars and procedures from school documents. |
 
 Key findings from the spring 2025 pilot ([full article](articles/)):
 - Between about one in five and one in two students per school engaged with the agent. Activity peaked on the days nudges were sent.

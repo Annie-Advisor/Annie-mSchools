@@ -1,4 +1,4 @@
-# mSchools: Chatbot and AI agent student support (open materials)
+# Annie: A proactive student support intervention (mSchools Lab)
 
 This project was developed to create a low-threshold support channel for students in secondary schools, with the aim of addressing preventable issues that lead to dropout.
 This project includes open templates, prompts, taxonomies and research findings from the 2024–2026 project that offered secondary school students, adult learners and teachers in Catalonia low-threshold support through WhatsApp.

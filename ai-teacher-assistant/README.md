@@ -1,6 +1,6 @@
 # AI teacher support assistant
 
-In 2026 the project was extended from students to teachers. Two schools, an adult education centre and a vocational school, gave their teaching staff an AI assistant on WhatsApp. It answered day-to-day questions from the school's own documents: timetables, regulations, calendars, procedures, exemptions and who is responsible for what.
+In 2026 the project was extended from students to teachers. A school gave their teaching staff an AI assistant on WhatsApp. It answered day-to-day questions from the school's own documents: timetables, regulations, calendars, procedures, exemptions and who is responsible for what.
 
 ## Files
 

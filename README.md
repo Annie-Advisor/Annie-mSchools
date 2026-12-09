@@ -1,12 +1,13 @@
 # mSchools: Chatbot and AI agent student support (open materials)
 
-Open templates, prompts, taxonomies and research from a 2024–2026 project that offered secondary school students, adult learners and teachers in Catalonia low-threshold support through WhatsApp. It began with rule-based chatbots and moved on to AI agents.
+This project was developed to create a low-threshold support channel for students in secondary schools, with the aim of addressing preventable issues that lead to dropout.
+This project includes open templates, prompts, taxonomies and research findings from the 2024–2026 project that offered secondary school students, adult learners and teachers in Catalonia low-threshold support through WhatsApp.
 
-The project was carried out by [Annie Advisor](https://annieadvisor.com) together with **mSchools**, the education programme of the **Mobile World Capital Barcelona Foundation**, and the participating schools.
+The project was carried out by [Annie Advisor](https://annieadvisor.com) as part of the [mSchools Lab](https://mschools.com/challenge/mschools-lab) challenge, a programme of the **Mobile World Capital Barcelona Foundation**, and several participating schools who graciously gave their time to the project.
 
-This repository is meant for anyone who wants to run a similar intervention, whatever chatbot platform or LLM they use: schools, education authorities, researchers and edtech teams.
+This repository is meant for anyone who wants to reuse the findings of the project to run a similar intervention, even on a different technolical stack. The intended use is for schools, education authorities, researchers and edtech teams.
 
-All templates and prompts have been anonymised. Where several schools used similar versions, they have been merged into one generic version.
+All templates and prompts have been anonymised to protect the privacy of the participants. Where several schools used similar interventions, they have been merged into a generic template that you can reuse and remix.
 
 ---
 
@@ -87,7 +88,7 @@ Templates and prompts are in **English** and **Catalan**, the language used in t
 
 - **Run a data protection impact assessment** before processing student data. Inform students and, for minors, families.
 - **Keep humans in the loop.** The agent refers students to staff and does not replace them. Make sure someone receives and acts on every request, including during holidays.
-- **Test with your staff** before launch, including safety scenarios (bullying, self-harm). See the testing section in [`ai-student-agent/README.md`](ai-student-agent/README.md).
+- **Test with your staff and students** before launch, including safety scenarios (bullying, self-harm). See the testing section in [`ai-student-agent/README.md`](ai-student-agent/README.md).
 - **Be honest about confidentiality** in every message to students.
 - Follow your school's existing child protection and emergency protocols. A bot does not replace them.
 
@@ -105,7 +106,7 @@ The published article linked in [`articles/`](articles/) is licensed separately 
 
 ### Suggested attribution
 
-> mSchools Chatbot and AI Agent Student Support materials, by Annie Advisor and Mobile World Capital Barcelona Foundation (mSchools), licensed under CC BY-NC-SA 4.0.
+> mSchools Lab by the Mobile World Capital Barcelona Foundation. Licensed under CC BY-NC-SA 4.0.
 
 To cite the research, see [`articles/README.md`](articles/README.md).
 
@@ -115,4 +116,4 @@ We thank the teachers, counsellors, school leaders and students of the participa
 
 ## Contact
 
-Annie Advisor: {{contact_email}}
+Annie Advisor: annie@annieadvisor.com

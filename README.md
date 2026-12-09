@@ -6,7 +6,7 @@ The project was carried out by [Annie Advisor](https://annieadvisor.com) togethe
 
 This repository is meant for anyone who wants to run a similar intervention, whatever chatbot platform or LLM they use: schools, education authorities, researchers and edtech teams.
 
-> **Not included:** the names of participating schools, any student or staff personal data, conversation logs, and Annie's source code. All templates and prompts have been anonymised. Where several schools used similar versions, they have been merged into one generic version.
+All templates and prompts have been anonymised. Where several schools used similar versions, they have been merged into one generic version.
 
 ---
 

@@ -1,0 +1,443 @@
+{
+  "id": "feedback-survey",
+  "title": "End-of-pilot feedback survey",
+  "language": "en",
+  "variables": [
+    "first_name",
+    "agent_name"
+  ],
+  "reminders": [
+    {
+      "after_hours": 24,
+      "message": "Hi! I haven't received your reply yet.\nPlease remember to answer.\nThank you very much!"
+    }
+  ],
+  "notes": "Used at the end of the spring 2025 pilot by two schools. Results are reported in the article (see articles/). Remove the preference question if you only ran one type of bot.",
+  "start": {
+    "message": "Hi {{first_name}}!\nI'd like to know what you think about using {{agent_name}}. 🤖\nCould you rate your experience with a number from 1 to 4?\n\n1. Not satisfactory at all\n2. Could be better\n3. Good\n4. Very satisfactory\n\nThank you very much! 😊",
+    "fallback": "Sorry, I didn't understand... Please reply 1, 2, 3 or 4. 😇",
+    "save_answer_as": "satisfaction",
+    "options": [
+      {
+        "match": "1",
+        "label": "1",
+        "next": {
+          "message": "Thanks!\nDo you prefer the rule-based bot, where I ask you questions and give you answer options, or the bot with artificial intelligence, where you can talk about anything you want?\nRemember that our conversations are completely confidential and my goal is to help you as much as I can.\nPlease reply with one option:\n1. Rule-based bot (with answer options).\n2. AI bot (open conversation).",
+          "fallback": "Sorry, I didn't understand... Please reply 1 or 2. 😇",
+          "save_answer_as": "bot_preference",
+          "options": [
+            {
+              "match": "1",
+              "label": "Rule-based",
+              "next": {
+                "message": "Thank you very much, {{first_name}}!\nFinally, would you like to keep using {{agent_name}} next school year?\nPlease reply with one option:\n1. Yes\n2. No",
+                "fallback": "Sorry, I didn't understand... Please reply 1 or 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "2",
+              "label": "AI",
+              "next": {
+                "message": "Thank you very much, {{first_name}}!\nFinally, would you like to keep using {{agent_name}} next school year?\nPlease reply with one option:\n1. Yes\n2. No",
+                "fallback": "Sorry, I didn't understand... Please reply 1 or 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "2",
+        "label": "2",
+        "next": {
+          "message": "Thanks!\nDo you prefer the rule-based bot, where I ask you questions and give you answer options, or the bot with artificial intelligence, where you can talk about anything you want?\nRemember that our conversations are completely confidential and my goal is to help you as much as I can.\nPlease reply with one option:\n1. Rule-based bot (with answer options).\n2. AI bot (open conversation).",
+          "fallback": "Sorry, I didn't understand... Please reply 1 or 2. 😇",
+          "save_answer_as": "bot_preference",
+          "options": [
+            {
+              "match": "1",
+              "label": "Rule-based",
+              "next": {
+                "message": "Thank you very much, {{first_name}}!\nFinally, would you like to keep using {{agent_name}} next school year?\nPlease reply with one option:\n1. Yes\n2. No",
+                "fallback": "Sorry, I didn't understand... Please reply 1 or 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "2",
+              "label": "AI",
+              "next": {
+                "message": "Thank you very much, {{first_name}}!\nFinally, would you like to keep using {{agent_name}} next school year?\nPlease reply with one option:\n1. Yes\n2. No",
+                "fallback": "Sorry, I didn't understand... Please reply 1 or 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "3",
+        "label": "3",
+        "next": {
+          "message": "Thanks!\nDo you prefer the rule-based bot, where I ask you questions and give you answer options, or the bot with artificial intelligence, where you can talk about anything you want?\nRemember that our conversations are completely confidential and my goal is to help you as much as I can.\nPlease reply with one option:\n1. Rule-based bot (with answer options).\n2. AI bot (open conversation).",
+          "fallback": "Sorry, I didn't understand... Please reply 1 or 2. 😇",
+          "save_answer_as": "bot_preference",
+          "options": [
+            {
+              "match": "1",
+              "label": "Rule-based",
+              "next": {
+                "message": "Thank you very much, {{first_name}}!\nFinally, would you like to keep using {{agent_name}} next school year?\nPlease reply with one option:\n1. Yes\n2. No",
+                "fallback": "Sorry, I didn't understand... Please reply 1 or 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "2",
+              "label": "AI",
+              "next": {
+                "message": "Thank you very much, {{first_name}}!\nFinally, would you like to keep using {{agent_name}} next school year?\nPlease reply with one option:\n1. Yes\n2. No",
+                "fallback": "Sorry, I didn't understand... Please reply 1 or 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "4",
+        "label": "4",
+        "next": {
+          "message": "Thanks!\nDo you prefer the rule-based bot, where I ask you questions and give you answer options, or the bot with artificial intelligence, where you can talk about anything you want?\nRemember that our conversations are completely confidential and my goal is to help you as much as I can.\nPlease reply with one option:\n1. Rule-based bot (with answer options).\n2. AI bot (open conversation).",
+          "fallback": "Sorry, I didn't understand... Please reply 1 or 2. 😇",
+          "save_answer_as": "bot_preference",
+          "options": [
+            {
+              "match": "1",
+              "label": "Rule-based",
+              "next": {
+                "message": "Thank you very much, {{first_name}}!\nFinally, would you like to keep using {{agent_name}} next school year?\nPlease reply with one option:\n1. Yes\n2. No",
+                "fallback": "Sorry, I didn't understand... Please reply 1 or 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "2",
+              "label": "AI",
+              "next": {
+                "message": "Thank you very much, {{first_name}}!\nFinally, would you like to keep using {{agent_name}} next school year?\nPlease reply with one option:\n1. Yes\n2. No",
+                "fallback": "Sorry, I didn't understand... Please reply 1 or 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Thank you for your answer!\nDo you have any suggestions or ideas to help me improve?\nIt's very important to me that you feel comfortable and get the help you need. If you like, you can reply to this message with your ideas. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Noted! ✍️\nThank you very much for answering!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

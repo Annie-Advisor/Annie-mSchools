@@ -1,0 +1,53 @@
+id,label_en,label_ca,theme,default_provider
+study_planning,Study planning,Planificació dels estudis,Study planning,tutor
+organisation_work_habits,Organisation and work habits,Organització i hàbits de treball,Study planning,tutor
+study_progress,Progress in studies,Progrés en els estudis,Study planning,tutor
+lack_of_progress,Lack of progress,Falta de progrés,Study planning,tutor
+updating_study_plan,Updating the study plan,Actualització del pla d'estudis,Study planning,tutor
+course_selection,Course or elective selection,Selecció de cursos,Study planning,tutor
+exams_and_planning,Exams and planning ahead,Exàmens i planificació futura,Study planning,tutor
+interrupting_studies,Interrupting or dropping out of studies,Interrupció dels estudis,Study planning,tutor
+studies_other,"Studies, other","Estudis, altres",Study planning,tutor
+subject_difficulty,Difficulty with a subject,Dificultats amb una matèria,Subject matter,subject teacher
+common_subjects,Common / core subjects,Assignatures comunes,Subject matter,subject teacher
+assignments_homework,Assignments and homework,Exercicis i deures,Subject matter,tutor
+online_learning,Online learning,Aprenentatge en línia,Teaching and learning arrangements,tutor
+distance_learning,Distance learning,Estudiar a distància,Teaching and learning arrangements,tutor
+work_based_learning,Work-based learning / placements,Aprenentatge en el lloc de treball,Teaching and learning arrangements,tutor
+demonstrating_skills,Demonstrating skills and assessment,Demostració d'habilitats,Teaching and learning arrangements,tutor
+final_exams,Final exams,Exàmens finals,Teaching and learning arrangements,tutor
+workplace_language,Language for work or study,Llengua del lloc de treball,Teaching and learning arrangements,tutor
+study_techniques,Study techniques,Tècniques d'estudi,Learning skills and special needs,tutor
+study_motivation,Study motivation and aptitude,Motivació i aptituds per a l'estudi,Learning skills and special needs,tutor
+special_needs,Specific needs and adaptations,Necessitats i adaptacions específiques,Learning skills and special needs,counsellor
+learning_tools_devices,Learning tools and devices,Eines i dispositius d'aprenentatge,Tools and materials,tutor
+software_accounts,"Software, platforms and accounts",Programes informàtics i comptes,Tools and materials,tutor
+choice_of_studies,Choice of further studies,Elecció d'estudis,"Life plans, career and identity",careers counsellor
+career_and_further_studies,Career and continuing studies,Carrera i continuació dels estudis,"Life plans, career and identity",careers counsellor
+career_planning,Career planning,Planificació de la carrera professional,"Life plans, career and identity",careers counsellor
+vocational_training,Vocational training (VET),Formació professional,"Life plans, career and identity",careers counsellor
+continuing_education,Continuing / lifelong education,Formació contínua,"Life plans, career and identity",careers counsellor
+job_seeking,Job seeking,Buscar feina,"Life plans, career and identity",careers counsellor
+work_and_goals,Work and goals,Feina i objectius,"Life plans, career and identity",careers counsellor
+problems_at_work,Problems at work,Problemes a la feina,"Life plans, career and identity",tutor
+coping_stress,"Coping, stress and motivation","Capacitat d'afrontar, estrès, motivació",Psychological well-being,psychologist
+mental_health,Mental health,Salut mental,Psychological well-being,psychologist
+mental_health_life_situation,Mental health or life situation,Salut mental o situació vital,Psychological well-being,psychologist
+life_study_balance,Balancing life and studies,Equilibri entre la vida i els estudis,Psychological well-being,psychologist
+health_wellbeing_general,Health and wellbeing (general),Salut i benestar,Psychological well-being,psychologist
+wellbeing_other,"Wellbeing, other","Benestar, altres",Psychological well-being,psychologist
+interpersonal_relationships,Interpersonal relationships,Relacions interpersonals,Social well-being,psychologist
+family_friends_bullying,"Family, friends, bullying or loneliness","Família, amics, assetjament o soledat",Social well-being,psychologist
+belonging_loneliness,Belonging or loneliness,Pertinença o soledat,Social well-being,psychologist
+life_situation,Life situation,Situació vital,Social well-being,psychologist
+safety,Safety,Seguretat,Social well-being,psychologist
+physical_health,Physical health,Salut física,Physical health,nurse
+sexual_health,Sexual health,Salut sexual,Physical health,nurse
+rest_diet_substances_gaming,"Rest, diet, substances or gaming","Descans, alimentació, substàncies o jocs",Physical health,psychologist
+exercise_hobbies,Exercise and hobbies,Exercici i aficions,Physical health,tutor
+documents_certificates,Documents and certificates,Documents o certificats,Documents and certificates,administration
+paperwork,Paperwork and applications,Papers i documents,Documents and certificates,administration
+finances_housing,Finances or housing,Economia o habitatge,Finance and housing,social worker
+finance,Personal finances,Economia i finances,Finance and housing,social worker
+study_benefits,Grants and study benefits,Beneficis dels estudis,Finance and housing,administration
+other,Other,Altres,Other or unknown,tutor

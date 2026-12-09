@@ -1,0 +1,443 @@
+{
+  "id": "feedback-survey",
+  "title": "Enquesta de valoració final",
+  "language": "ca",
+  "variables": [
+    "first_name",
+    "agent_name"
+  ],
+  "reminders": [
+    {
+      "after_hours": 24,
+      "message": "Hola! Encara no he rebut el teu missatge.\nSi us plau, recorda contestar.\nMoltes gràcies!"
+    }
+  ],
+  "notes": "Utilitzada al final del pilot de primavera de 2025. Elimina la pregunta de preferència si només heu fet servir un tipus de bot.",
+  "start": {
+    "message": "Hola {{first_name}}!\nM'agradaria saber la teva opinió sobre l'ús de {{agent_name}}. 🤖\nPodries valorar la teva experiència responent un número de l'1 al 4?\n\n1. Gens satisfactòria\n2. Millorable\n3. Bona\n4. Molt satisfactòria\n\nMoltes gràcies! 😊",
+    "fallback": "Ho sento, no t'entenc... Si us plau, respon 1, 2, 3 o 4. 😇",
+    "save_answer_as": "satisfaction",
+    "options": [
+      {
+        "match": "1",
+        "label": "1",
+        "next": {
+          "message": "Gràcies!\nPrefereixes fer servir el bot determinista, on et vaig fent preguntes i et dono opcions de resposta, o bé t'agrada més el bot amb intel·ligència artificial, on pots parlar de tot el que vulguis?\nRecorda que les converses que tenim són totalment confidencials i que el meu objectiu és ajudar-te amb tot el que pugui.\nSi us plau, respon una opció:\n1. Bot determinista (amb opcions de resposta).\n2. Bot amb IA (conversa oberta).",
+          "fallback": "Ho sento, no t'entenc... Si us plau, respon 1 o 2. 😇",
+          "save_answer_as": "bot_preference",
+          "options": [
+            {
+              "match": "1",
+              "label": "Rule-based",
+              "next": {
+                "message": "Moltes gràcies, {{first_name}}!\nPer últim, t'agradaria continuar fent servir {{agent_name}} el curs vinent?\nSi us plau, respon una de les opcions:\n1. Sí\n2. No",
+                "fallback": "Ho sento, no t'entenc... Si us plau, respon 1 o 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "2",
+              "label": "AI",
+              "next": {
+                "message": "Moltes gràcies, {{first_name}}!\nPer últim, t'agradaria continuar fent servir {{agent_name}} el curs vinent?\nSi us plau, respon una de les opcions:\n1. Sí\n2. No",
+                "fallback": "Ho sento, no t'entenc... Si us plau, respon 1 o 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "2",
+        "label": "2",
+        "next": {
+          "message": "Gràcies!\nPrefereixes fer servir el bot determinista, on et vaig fent preguntes i et dono opcions de resposta, o bé t'agrada més el bot amb intel·ligència artificial, on pots parlar de tot el que vulguis?\nRecorda que les converses que tenim són totalment confidencials i que el meu objectiu és ajudar-te amb tot el que pugui.\nSi us plau, respon una opció:\n1. Bot determinista (amb opcions de resposta).\n2. Bot amb IA (conversa oberta).",
+          "fallback": "Ho sento, no t'entenc... Si us plau, respon 1 o 2. 😇",
+          "save_answer_as": "bot_preference",
+          "options": [
+            {
+              "match": "1",
+              "label": "Rule-based",
+              "next": {
+                "message": "Moltes gràcies, {{first_name}}!\nPer últim, t'agradaria continuar fent servir {{agent_name}} el curs vinent?\nSi us plau, respon una de les opcions:\n1. Sí\n2. No",
+                "fallback": "Ho sento, no t'entenc... Si us plau, respon 1 o 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "2",
+              "label": "AI",
+              "next": {
+                "message": "Moltes gràcies, {{first_name}}!\nPer últim, t'agradaria continuar fent servir {{agent_name}} el curs vinent?\nSi us plau, respon una de les opcions:\n1. Sí\n2. No",
+                "fallback": "Ho sento, no t'entenc... Si us plau, respon 1 o 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "3",
+        "label": "3",
+        "next": {
+          "message": "Gràcies!\nPrefereixes fer servir el bot determinista, on et vaig fent preguntes i et dono opcions de resposta, o bé t'agrada més el bot amb intel·ligència artificial, on pots parlar de tot el que vulguis?\nRecorda que les converses que tenim són totalment confidencials i que el meu objectiu és ajudar-te amb tot el que pugui.\nSi us plau, respon una opció:\n1. Bot determinista (amb opcions de resposta).\n2. Bot amb IA (conversa oberta).",
+          "fallback": "Ho sento, no t'entenc... Si us plau, respon 1 o 2. 😇",
+          "save_answer_as": "bot_preference",
+          "options": [
+            {
+              "match": "1",
+              "label": "Rule-based",
+              "next": {
+                "message": "Moltes gràcies, {{first_name}}!\nPer últim, t'agradaria continuar fent servir {{agent_name}} el curs vinent?\nSi us plau, respon una de les opcions:\n1. Sí\n2. No",
+                "fallback": "Ho sento, no t'entenc... Si us plau, respon 1 o 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "2",
+              "label": "AI",
+              "next": {
+                "message": "Moltes gràcies, {{first_name}}!\nPer últim, t'agradaria continuar fent servir {{agent_name}} el curs vinent?\nSi us plau, respon una de les opcions:\n1. Sí\n2. No",
+                "fallback": "Ho sento, no t'entenc... Si us plau, respon 1 o 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "4",
+        "label": "4",
+        "next": {
+          "message": "Gràcies!\nPrefereixes fer servir el bot determinista, on et vaig fent preguntes i et dono opcions de resposta, o bé t'agrada més el bot amb intel·ligència artificial, on pots parlar de tot el que vulguis?\nRecorda que les converses que tenim són totalment confidencials i que el meu objectiu és ajudar-te amb tot el que pugui.\nSi us plau, respon una opció:\n1. Bot determinista (amb opcions de resposta).\n2. Bot amb IA (conversa oberta).",
+          "fallback": "Ho sento, no t'entenc... Si us plau, respon 1 o 2. 😇",
+          "save_answer_as": "bot_preference",
+          "options": [
+            {
+              "match": "1",
+              "label": "Rule-based",
+              "next": {
+                "message": "Moltes gràcies, {{first_name}}!\nPer últim, t'agradaria continuar fent servir {{agent_name}} el curs vinent?\nSi us plau, respon una de les opcions:\n1. Sí\n2. No",
+                "fallback": "Ho sento, no t'entenc... Si us plau, respon 1 o 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "2",
+              "label": "AI",
+              "next": {
+                "message": "Moltes gràcies, {{first_name}}!\nPer últim, t'agradaria continuar fent servir {{agent_name}} el curs vinent?\nSi us plau, respon una de les opcions:\n1. Sí\n2. No",
+                "fallback": "Ho sento, no t'entenc... Si us plau, respon 1 o 2. 😇",
+                "save_answer_as": "continue_next_year",
+                "options": [
+                  {
+                    "match": "1",
+                    "label": "Yes",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "2",
+                    "label": "No",
+                    "next": {
+                      "message": "Moltes gràcies per la teva resposta!\nTens suggeriments o idees per tal que pugui millorar?\nPer mi és molt important que et sentis a gust i rebis l'ajuda que necessites. Si vols, pots respondre aquest missatge amb les teves propostes. 😊",
+                      "save_answer_as": "suggestions",
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Prenc nota! ✍️\nMoltes gràcies per respondre!",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

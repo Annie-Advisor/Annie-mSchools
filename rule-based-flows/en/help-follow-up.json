@@ -1,0 +1,104 @@
+{
+  "id": "help-follow-up",
+  "title": "Help follow-up (1–5 rating)",
+  "language": "en",
+  "variables": [
+    "first_name",
+    "agent_name"
+  ],
+  "reminders": [],
+  "notes": "Sent automatically a few days after a support request was handled. The pilot version thanked every answer; the optional reopen branch for scores 1–2 corresponds to the 'did you get help? reopen' follow-up type in taxonomies/README.md.",
+  "start": {
+    "message": "Hi {{first_name}}!\nA few days ago you told me you needed help. How would you rate the help you received on a scale from 1 to 5?\n\n1. Not very useful.\n5. Very useful.\n\nBest wishes, {{agent_name}} 🤖",
+    "fallback": "Sorry, I didn't understand... Please reply 1, 2, 3, 4 or 5. 😇",
+    "save_answer_as": "help_rating",
+    "options": [
+      {
+        "match": "1",
+        "label": "1",
+        "next": {
+          "message": "Thanks for your honesty. I'm sorry it wasn't more useful. Would you like someone at school to contact you again?\nA. Yes, please.\nB. No, thanks.",
+          "fallback": "Sorry, I didn't understand... Please reply A or B. 😇",
+          "options": [
+            {
+              "match": "A",
+              "label": "Yes, contact me again",
+              "next": {
+                "message": "Thank you! I'll let them know and someone will contact you soon.",
+                "support_request": {
+                  "category": "other",
+                  "provider": "same as original request",
+                  "follow_up": "none"
+                },
+                "end": true
+              }
+            },
+            {
+              "match": "B",
+              "label": "No",
+              "next": {
+                "message": "Thank you! Remember you can write to me whenever you need. 😊",
+                "end": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "2",
+        "label": "2",
+        "next": {
+          "message": "Thanks for your honesty. I'm sorry it wasn't more useful. Would you like someone at school to contact you again?\nA. Yes, please.\nB. No, thanks.",
+          "fallback": "Sorry, I didn't understand... Please reply A or B. 😇",
+          "options": [
+            {
+              "match": "A",
+              "label": "Yes, contact me again",
+              "next": {
+                "message": "Thank you! I'll let them know and someone will contact you soon.",
+                "support_request": {
+                  "category": "other",
+                  "provider": "same as original request",
+                  "follow_up": "none"
+                },
+                "end": true
+              }
+            },
+            {
+              "match": "B",
+              "label": "No",
+              "next": {
+                "message": "Thank you! Remember you can write to me whenever you need. 😊",
+                "end": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "3",
+        "label": "3",
+        "next": {
+          "message": "Thanks for your answer! I'm glad it helped. Remember you can write to me whenever you need. 😊",
+          "end": true
+        }
+      },
+      {
+        "match": "4",
+        "label": "4",
+        "next": {
+          "message": "Thanks for your answer! I'm glad it helped. Remember you can write to me whenever you need. 😊",
+          "end": true
+        }
+      },
+      {
+        "match": "5",
+        "label": "5",
+        "next": {
+          "message": "Thanks for your answer! I'm glad it helped. Remember you can write to me whenever you need. 😊",
+          "end": true
+        }
+      }
+    ]
+  }
+}

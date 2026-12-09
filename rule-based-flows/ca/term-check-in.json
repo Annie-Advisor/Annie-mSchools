@@ -1,0 +1,277 @@
+{
+  "id": "term-check-in",
+  "title": "Seguiment d'inici de trimestre",
+  "language": "ca",
+  "variables": [
+    "first_name",
+    "agent_name",
+    "school_name"
+  ],
+  "reminders": [
+    {
+      "after_hours": 48,
+      "message": "Hola! Encara no m'has contestat. Si us plau, respon una de les opcions per saber com estàs."
+    }
+  ],
+  "notes": "Fusió dels missatges d'inici de curs i de gener utilitzats per cinc centres. Alguns centres només feien servir tres opcions (estudis / salut i benestar / tot va bé). Els proveïdors són orientatius: adapta el text de cada missatge al vostre circuit de derivació.",
+  "start": {
+    "message": "Hola {{first_name}},\nSoc {{agent_name}}, el bot de suport de {{school_name}} 🤖. Espero que hagis tingut un bon inici de curs!\nEt puc ajudar amb alguna cosa, o va tot bé?\n\n1. Necessito ajuda amb els meus estudis.\n2. Necessito ajuda relacionada amb la salut o el benestar.\n3. Necessito ajuda relacionada amb altres temes.\n4. Tot va bé, no necessito ajuda 😊\n\nSi us plau, respon aquest missatge encara que no necessitis ajuda.",
+    "fallback": "Ho sento, no t'entenc... Si us plau, respon 1, 2, 3 o 4. 😇",
+    "save_answer_as": "check_in",
+    "options": [
+      {
+        "match": "1",
+        "label": "Studies",
+        "next": {
+          "message": "Gràcies! Si us plau, especifica en què puc ajudar-te.\n\nA. Planificació dels estudis.\nB. Dificultats d'aprenentatge.\nC. Treballs o deures.\nD. Altres.",
+          "fallback": "Ho sento, no t'entenc... Si us plau, respon A, B, C o D. 😇",
+          "save_answer_as": "studies_need",
+          "options": [
+            {
+              "match": "A",
+              "label": "Study planning",
+              "next": {
+                "message": "Gràcies per avisar, {{first_name}} 🙌 Aviat un orientador/a del centre es posarà en contacte amb tu.\nSi vols donar més informació, pots respondre aquest missatge.",
+                "support_request": {
+                  "category": "study_planning",
+                  "provider": "counsellor",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Gràcies per la teva resposta! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "B",
+              "label": "Learning difficulties",
+              "next": {
+                "message": "Gràcies per avisar, {{first_name}} 🙌 Aviat un orientador/a del centre es posarà en contacte amb tu.\nSi vols donar més informació, pots respondre aquest missatge.",
+                "support_request": {
+                  "category": "special_needs",
+                  "provider": "counsellor",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Gràcies per la teva resposta! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "C",
+              "label": "Assignments or homework",
+              "next": {
+                "message": "Gràcies per avisar, {{first_name}} 🙌 Aviat el teu tutor/a es posarà en contacte amb tu.\nSi vols donar més informació, pots respondre aquest missatge.",
+                "support_request": {
+                  "category": "assignments_homework",
+                  "provider": "tutor",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Gràcies per la teva resposta! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "D",
+              "label": "Other",
+              "next": {
+                "message": "Gràcies per avisar, {{first_name}} 🙌 Podries descriure breument amb què necessites ajuda?",
+                "save_answer_as": "details",
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Moltes gràcies! Aviat et contactarà una persona del centre.",
+                      "support_request": {
+                        "category": "studies_other",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "2",
+        "label": "Health or wellbeing",
+        "next": {
+          "message": "Gràcies! Si us plau, especifica en què puc ajudar-te.\n\nA. Motivació, estrès o decaïment.\nB. Assetjament, soledat o relacions.\nC. Rutines diàries, xarxes socials o problemes per dormir.\nD. Salut física.\nE. Altres.",
+          "fallback": "Ho sento, no t'entenc... Si us plau, respon A, B, C, D o E. 😇",
+          "save_answer_as": "wellbeing_need",
+          "options": [
+            {
+              "match": "A",
+              "label": "Motivation, stress or low mood",
+              "next": {
+                "message": "Gràcies per avisar, {{first_name}} 🙌 Aviat et contactarà una persona de l'equip de suport del centre.\nSi vols donar més informació, pots respondre aquest missatge.",
+                "support_request": {
+                  "category": "coping_stress",
+                  "provider": "psychologist",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Gràcies per la teva resposta! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "B",
+              "label": "Bullying, loneliness or relationships",
+              "next": {
+                "message": "Gràcies per avisar, {{first_name}} 🙌 Aviat et contactarà una persona de l'equip de suport del centre.\nSi vols donar més informació, pots respondre aquest missatge.",
+                "support_request": {
+                  "category": "family_friends_bullying",
+                  "provider": "psychologist",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Gràcies per la teva resposta! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "C",
+              "label": "Routines, social media or sleep",
+              "next": {
+                "message": "Gràcies per avisar, {{first_name}} 🙌 Aviat et contactarà una persona de l'equip de suport del centre.\nSi vols donar més informació, pots respondre aquest missatge.",
+                "support_request": {
+                  "category": "rest_diet_substances_gaming",
+                  "provider": "psychologist",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Gràcies per la teva resposta! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "D",
+              "label": "Physical health",
+              "next": {
+                "message": "Gràcies per avisar, {{first_name}} 🙌 Aviat et contactarà la infermeria del centre.\nSi vols donar més informació, pots respondre aquest missatge.",
+                "support_request": {
+                  "category": "physical_health",
+                  "provider": "nurse",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Gràcies per la teva resposta! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "E",
+              "label": "Other",
+              "next": {
+                "message": "Gràcies per avisar, {{first_name}} 🙌 Podries descriure breument amb què necessites ajuda?",
+                "save_answer_as": "details",
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Moltes gràcies! Aviat et contactarà una persona del centre.",
+                      "support_request": {
+                        "category": "wellbeing_other",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "3",
+        "label": "Something else",
+        "next": {
+          "message": "Gràcies per avisar, {{first_name}} 🙌 Podries descriure breument amb què necessites ajuda?",
+          "save_answer_as": "details",
+          "options": [
+            {
+              "match": "*",
+              "label": "any reply",
+              "next": {
+                "message": "Moltes gràcies! Aviat et contactarà una persona del centre.",
+                "support_request": {
+                  "category": "other",
+                  "provider": "tutor",
+                  "follow_up": "likert"
+                },
+                "end": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "4",
+        "label": "Everything is fine",
+        "next": {
+          "message": "Gràcies per avisar, {{first_name}} 🙌 M'alegra molt saber que tot va bé. Espero que tinguis una bona setmana!",
+          "end": true
+        }
+      }
+    ]
+  }
+}

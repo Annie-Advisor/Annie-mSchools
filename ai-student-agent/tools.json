@@ -1,0 +1,52 @@
+{
+  "description": "Two functions the AI student agent can call. The JSON Schema format works with the tool / function-calling interfaces of most LLM providers. Replace the enum values with the category ids and provider roles you use (see taxonomies/).",
+  "tools": [
+    {
+      "name": "log_topic",
+      "description": "Record the topic of the student's message. Call it as soon as a topic is recognised and again whenever the topic changes. Call it only once per topic. Logging a topic does NOT create a support request.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Category id from taxonomies/student-support-categories.csv, e.g. 'study_planning'."
+          }
+        },
+        "required": ["category"]
+      }
+    },
+    {
+      "name": "create_support_request",
+      "description": "Ask a human staff member to contact the student. Use it only when the student agrees, except in the safety situations listed in the prompt, where it must be used without asking. Create at most one request per topic.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Category id from taxonomies/student-support-categories.csv."
+          },
+          "provider": {
+            "type": "string",
+            "enum": ["tutor", "subject teacher", "careers counsellor", "counsellor", "psychologist", "nurse", "social worker", "administration", "head of studies"],
+            "description": "Role that should receive the request."
+          },
+          "urgency": {
+            "type": "string",
+            "enum": ["normal", "urgent"],
+            "description": "Use 'urgent' for safety situations."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Two or three neutral sentences for the staff member: what the student needs and anything they asked to pass on. Do not include unnecessary personal details."
+          },
+          "follow_up": {
+            "type": "string",
+            "enum": ["likert", "did_you_get_help_redirect", "did_you_get_help_reopen", "none"],
+            "description": "Automatic follow-up message to send to the student after the request is handled."
+          }
+        },
+        "required": ["category", "provider", "urgency", "summary"]
+      }
+    }
+  ]
+}

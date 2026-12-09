@@ -1,0 +1,124 @@
+{
+  "id": "end-of-year-plans",
+  "title": "Fi de curs i graduació",
+  "language": "ca",
+  "variables": [
+    "first_name",
+    "agent_name",
+    "school_name"
+  ],
+  "reminders": [
+    {
+      "after_hours": 24,
+      "message": "Hola! Encara no he rebut el teu missatge. Si us plau, respon A, B, C, D o E."
+    }
+  ],
+  "notes": "Construït a partir dels missatges inicials de fi de curs i de graduació d'un institut de formació professional. Per a alumnes que acaben primer curs, canvia la segona línia per \"M'han dit que estàs a punt de finalitzar aquest primer curs, enhorabona per arribar al final!\" i elimina l'opció B.",
+  "start": {
+    "message": "Hola {{first_name}}!\nSoc {{agent_name}}, el bot de suport de {{school_name}} 🤖\n\nM'han dit que estàs a punt de graduar-te, enhorabona! Quins plans tens de cara al futur?\nSi us plau, respon A, B, C, D o E per saber si puc ajudar-te en alguna cosa.\n\nA. Vull seguir estudiant.\nB. Vull buscar feina.\nC. Encara tinc dubtes sobre el meu futur.\nD. Tinc altres dubtes.\nE. No necessito ajuda.",
+    "fallback": "Ho sento, no t'entenc... Si us plau, respon A, B, C, D o E. 😇",
+    "save_answer_as": "future_plans",
+    "options": [
+      {
+        "match": "A",
+        "label": "Keep studying",
+        "next": {
+          "message": "Genial! El nostre orientador/a contactarà amb tu per parlar de les teves opcions per continuar estudiant.\nSi vols, explica'm què t'agradaria estudiar.",
+          "support_request": {
+            "category": "career_and_further_studies",
+            "provider": "careers counsellor",
+            "follow_up": "likert"
+          },
+          "options": [
+            {
+              "match": "*",
+              "label": "any reply",
+              "next": {
+                "message": "Gràcies per la teva resposta! 😊",
+                "end": true
+              }
+            }
+          ],
+          "save_answer_as": "study_interest"
+        }
+      },
+      {
+        "match": "B",
+        "label": "Look for a job",
+        "next": {
+          "message": "Genial! El nostre orientador/a contactarà amb tu per ajudar-te a buscar feina.\nSi vols, explica'm quin tipus de feina t'interessa.",
+          "support_request": {
+            "category": "job_seeking",
+            "provider": "careers counsellor",
+            "follow_up": "likert"
+          },
+          "options": [
+            {
+              "match": "*",
+              "label": "any reply",
+              "next": {
+                "message": "Gràcies per la teva resposta! 😊",
+                "end": true
+              }
+            }
+          ],
+          "save_answer_as": "work_interest"
+        }
+      },
+      {
+        "match": "C",
+        "label": "Unsure about the future",
+        "next": {
+          "message": "És molt normal! El nostre orientador/a contactarà amb tu per ajudar-te a pensar en les teves opcions.\nSi vols, explica'm què t'agrada o què se't dona bé.",
+          "support_request": {
+            "category": "choice_of_studies",
+            "provider": "careers counsellor",
+            "follow_up": "likert"
+          },
+          "options": [
+            {
+              "match": "*",
+              "label": "any reply",
+              "next": {
+                "message": "Gràcies per la teva resposta! 😊",
+                "end": true
+              }
+            }
+          ],
+          "save_answer_as": "interests"
+        }
+      },
+      {
+        "match": "D",
+        "label": "Other questions",
+        "next": {
+          "message": "I tant! Podries descriure breument el teu dubte?",
+          "save_answer_as": "details",
+          "options": [
+            {
+              "match": "*",
+              "label": "any reply",
+              "next": {
+                "message": "Moltes gràcies! El teu tutor/a es posarà en contacte amb tu aviat.",
+                "support_request": {
+                  "category": "other",
+                  "provider": "tutor",
+                  "follow_up": "likert"
+                },
+                "end": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "E",
+        "label": "No help needed",
+        "next": {
+          "message": "Gràcies per respondre! Enhorabona de nou i molta sort en tot el que vindrà. 😊",
+          "end": true
+        }
+      }
+    ]
+  }
+}

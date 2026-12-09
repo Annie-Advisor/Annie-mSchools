@@ -1,0 +1,277 @@
+{
+  "id": "term-check-in",
+  "title": "Term check-in",
+  "language": "en",
+  "variables": [
+    "first_name",
+    "agent_name",
+    "school_name"
+  ],
+  "reminders": [
+    {
+      "after_hours": 48,
+      "message": "Hi! You haven't replied yet. Please reply with one of the options so I know how you're doing."
+    }
+  ],
+  "notes": "Merged from the start-of-year and new-year check-ins used by five schools. Some schools used only three opening options (studies / health and wellbeing / all fine); drop option 3 if you want the same. Providers are suggestions: in lower secondary schools most requests went to the tutor, in others to the counsellor, psychologist or nurse. Change the role wording in the messages to match your routing.",
+  "start": {
+    "message": "Hi {{first_name}},\nI'm {{agent_name}}, the support bot of {{school_name}} 🤖. I hope the term has started well!\nCan I help you with something, or is everything going well?\n\n1. I need help with my studies.\n2. I need help with my health or wellbeing.\n3. I need help with something else.\n4. Everything is fine, I don't need help 😊\n\nPlease reply to this message even if you don't need help.",
+    "fallback": "Sorry, I didn't understand... Please reply 1, 2, 3 or 4. 😇",
+    "save_answer_as": "check_in",
+    "options": [
+      {
+        "match": "1",
+        "label": "Studies",
+        "next": {
+          "message": "Thanks! Please tell me what I can help you with.\n\nA. Planning my studies.\nB. Learning difficulties.\nC. Assignments or homework.\nD. Something else.",
+          "fallback": "Sorry, I didn't understand... Please reply A, B, C or D. 😇",
+          "save_answer_as": "studies_need",
+          "options": [
+            {
+              "match": "A",
+              "label": "Study planning",
+              "next": {
+                "message": "Thanks for letting me know, {{first_name}} 🙌 The school counsellor will contact you soon.\nIf you want to add more information, you can reply to this message.",
+                "support_request": {
+                  "category": "study_planning",
+                  "provider": "counsellor",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Thanks for your reply! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "B",
+              "label": "Learning difficulties",
+              "next": {
+                "message": "Thanks for letting me know, {{first_name}} 🙌 The school counsellor will contact you soon.\nIf you want to add more information, you can reply to this message.",
+                "support_request": {
+                  "category": "special_needs",
+                  "provider": "counsellor",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Thanks for your reply! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "C",
+              "label": "Assignments or homework",
+              "next": {
+                "message": "Thanks for letting me know, {{first_name}} 🙌 Your tutor will contact you soon.\nIf you want to add more information, you can reply to this message.",
+                "support_request": {
+                  "category": "assignments_homework",
+                  "provider": "tutor",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Thanks for your reply! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "D",
+              "label": "Other",
+              "next": {
+                "message": "Thanks for letting me know, {{first_name}} 🙌 Could you briefly describe what you need help with?",
+                "save_answer_as": "details",
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Thank you! Someone from the school will contact you soon.",
+                      "support_request": {
+                        "category": "studies_other",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "2",
+        "label": "Health or wellbeing",
+        "next": {
+          "message": "Thanks! Please tell me what I can help you with.\n\nA. Motivation, stress or feeling low.\nB. Bullying, loneliness or relationships.\nC. Daily routines, social media or trouble sleeping.\nD. Physical health.\nE. Something else.",
+          "fallback": "Sorry, I didn't understand... Please reply A, B, C, D or E. 😇",
+          "save_answer_as": "wellbeing_need",
+          "options": [
+            {
+              "match": "A",
+              "label": "Motivation, stress or low mood",
+              "next": {
+                "message": "Thanks for letting me know, {{first_name}} 🙌 Someone from the school's support team will contact you soon.\nIf you want to add more information, you can reply to this message.",
+                "support_request": {
+                  "category": "coping_stress",
+                  "provider": "psychologist",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Thanks for your reply! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "B",
+              "label": "Bullying, loneliness or relationships",
+              "next": {
+                "message": "Thanks for letting me know, {{first_name}} 🙌 Someone from the school's support team will contact you soon.\nIf you want to add more information, you can reply to this message.",
+                "support_request": {
+                  "category": "family_friends_bullying",
+                  "provider": "psychologist",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Thanks for your reply! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "C",
+              "label": "Routines, social media or sleep",
+              "next": {
+                "message": "Thanks for letting me know, {{first_name}} 🙌 Someone from the school's support team will contact you soon.\nIf you want to add more information, you can reply to this message.",
+                "support_request": {
+                  "category": "rest_diet_substances_gaming",
+                  "provider": "psychologist",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Thanks for your reply! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "D",
+              "label": "Physical health",
+              "next": {
+                "message": "Thanks for letting me know, {{first_name}} 🙌 The school nurse will contact you soon.\nIf you want to add more information, you can reply to this message.",
+                "support_request": {
+                  "category": "physical_health",
+                  "provider": "nurse",
+                  "follow_up": "likert"
+                },
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Thanks for your reply! 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "E",
+              "label": "Other",
+              "next": {
+                "message": "Thanks for letting me know, {{first_name}} 🙌 Could you briefly describe what you need help with?",
+                "save_answer_as": "details",
+                "options": [
+                  {
+                    "match": "*",
+                    "label": "any reply",
+                    "next": {
+                      "message": "Thank you! Someone from the school will contact you soon.",
+                      "support_request": {
+                        "category": "wellbeing_other",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "3",
+        "label": "Something else",
+        "next": {
+          "message": "Thanks for letting me know, {{first_name}} 🙌 Could you briefly describe what you need help with?",
+          "save_answer_as": "details",
+          "options": [
+            {
+              "match": "*",
+              "label": "any reply",
+              "next": {
+                "message": "Thank you! Someone from the school will contact you soon.",
+                "support_request": {
+                  "category": "other",
+                  "provider": "tutor",
+                  "follow_up": "likert"
+                },
+                "end": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "4",
+        "label": "Everything is fine",
+        "next": {
+          "message": "Thanks for letting me know, {{first_name}} 🙌 I'm really glad everything is going well. Have a great week!",
+          "end": true
+        }
+      }
+    ]
+  }
+}

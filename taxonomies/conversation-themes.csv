@@ -1,0 +1,14 @@
+id,label_en,label_ca,description,pilot_2025_conversations
+everything_ok,Everything OK,Tot va bé,The student confirms things are going well or that they already get the support they need.,211
+life_plans_career_identity,"Life plans, career and identity","Projecte de vida, carrera i identitat","Further studies, career choices, job seeking, work, future plans and identity.",29
+study_planning,Study planning,Planificació dels estudis,"Organising studies, progress, course choices, exams, interrupting studies.",21
+teaching_learning_arrangements,Teaching and learning arrangements,Organització de l'ensenyament i l'aprenentatge,"Timetables, online and distance learning, placements, assessment arrangements.",18
+psychological_wellbeing,Psychological well-being,Benestar psicològic,"Stress, coping, motivation, mood, anxiety, mental health.",15
+social_wellbeing,Social well-being,Benestar social,"Friends, family, belonging, loneliness, bullying, safety.",6
+subject_matter,Subject matter,Contingut de les matèries,"Questions about the content of a subject, assignments and homework.",6
+physical_health,Physical health,Salut física,"Physical and sexual health, sleep, diet, exercise, substances.",4
+learning_skills_special_needs,Learning skills and special needs,Habilitats d'aprenentatge i necessitats específiques,"Study techniques, learning difficulties, adaptations.",3
+documents_certificates,Documents and certificates,Documents i certificats,"Certificates, paperwork, applications.",2
+finance_housing,Finance and housing,Economia i habitatge,"Money, housing, grants and study benefits.",1
+tools_materials,Tools and materials,Eines i materials,"Devices, software, accounts, learning materials.",1
+other_unknown,Other or unknown,Altres o desconegut,"Anything that does not fit the themes above, or where the need is unclear.",47

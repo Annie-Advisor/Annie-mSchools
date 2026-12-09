@@ -1,0 +1,124 @@
+{
+  "id": "end-of-year-plans",
+  "title": "End of year and graduation plans",
+  "language": "en",
+  "variables": [
+    "first_name",
+    "agent_name",
+    "school_name"
+  ],
+  "reminders": [
+    {
+      "after_hours": 24,
+      "message": "Hi! I haven't received your reply yet. Please reply A, B, C, D or E."
+    }
+  ],
+  "notes": "Built from the end-of-course and graduation opening messages of one vocational school. Only the opening messages were approved templates in the pilot; the routing below follows the same pattern as the other flows. For students finishing a first year rather than graduating, change the second line to \"I hear you're about to finish this first year, well done for getting to the end!\" and drop option B.",
+  "start": {
+    "message": "Hi {{first_name}}!\nI'm {{agent_name}}, the support bot of {{school_name}} 🤖\n\nI hear you're about to graduate, congratulations! What are your plans for the future?\nPlease reply A, B, C, D or E so I can see if I can help.\n\nA. I want to keep studying.\nB. I want to look for a job.\nC. I'm still unsure about my future.\nD. I have other questions.\nE. I don't need help.",
+    "fallback": "Sorry, I didn't understand... Please reply A, B, C, D or E. 😇",
+    "save_answer_as": "future_plans",
+    "options": [
+      {
+        "match": "A",
+        "label": "Keep studying",
+        "next": {
+          "message": "Great! Our careers counsellor will contact you to talk about your options for further studies.\nIf you like, tell me what you are thinking of studying.",
+          "support_request": {
+            "category": "career_and_further_studies",
+            "provider": "careers counsellor",
+            "follow_up": "likert"
+          },
+          "options": [
+            {
+              "match": "*",
+              "label": "any reply",
+              "next": {
+                "message": "Thanks for your reply! 😊",
+                "end": true
+              }
+            }
+          ],
+          "save_answer_as": "study_interest"
+        }
+      },
+      {
+        "match": "B",
+        "label": "Look for a job",
+        "next": {
+          "message": "Great! Our careers counsellor will contact you to help you with your job search.\nIf you like, tell me what kind of work you're interested in.",
+          "support_request": {
+            "category": "job_seeking",
+            "provider": "careers counsellor",
+            "follow_up": "likert"
+          },
+          "options": [
+            {
+              "match": "*",
+              "label": "any reply",
+              "next": {
+                "message": "Thanks for your reply! 😊",
+                "end": true
+              }
+            }
+          ],
+          "save_answer_as": "work_interest"
+        }
+      },
+      {
+        "match": "C",
+        "label": "Unsure about the future",
+        "next": {
+          "message": "That's completely normal! Our careers counsellor will contact you to help you think through your options.\nIf you like, tell me what you enjoy or what you're good at.",
+          "support_request": {
+            "category": "choice_of_studies",
+            "provider": "careers counsellor",
+            "follow_up": "likert"
+          },
+          "options": [
+            {
+              "match": "*",
+              "label": "any reply",
+              "next": {
+                "message": "Thanks for your reply! 😊",
+                "end": true
+              }
+            }
+          ],
+          "save_answer_as": "interests"
+        }
+      },
+      {
+        "match": "D",
+        "label": "Other questions",
+        "next": {
+          "message": "Of course! Could you briefly describe your question?",
+          "save_answer_as": "details",
+          "options": [
+            {
+              "match": "*",
+              "label": "any reply",
+              "next": {
+                "message": "Thank you! Your tutor will contact you soon.",
+                "support_request": {
+                  "category": "other",
+                  "provider": "tutor",
+                  "follow_up": "likert"
+                },
+                "end": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "E",
+        "label": "No help needed",
+        "next": {
+          "message": "Thanks for replying! Congratulations again and good luck with everything to come. 😊",
+          "end": true
+        }
+      }
+    ]
+  }
+}

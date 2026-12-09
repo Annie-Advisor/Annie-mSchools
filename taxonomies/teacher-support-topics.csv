@@ -1,0 +1,29 @@
+code,label_en,label_ca,parent
+A,Work tasks and limits,Tasques i límits laborals,
+A1,Work tasks and goals/targets,Tasques laborals i objectius/metes,A
+A2,"Amount of work, work time or arrangements","Volum de feina, dedicació i organització",A
+A3,Difficult tasks or social issues in the workplace,Tasques difícils o problemes de socialització al lloc de treball,A
+A4,Skills development,Desenvolupament de competències,A
+A5,Other work-related,Altres aspectes relacionats amb la feina,A
+B,Wellbeing and health,Benestar i salut,
+B1,Exercise and physical activity,Exercici i activitat física,B
+B2,"Stress, mood or anxiety","Estrès, estat d'ànim o ansietat",B
+B3,Workload or fatigue,Càrrega de feina o fatiga,B
+B4,Physical health,Salut física,B
+B5,Other wellbeing-related,Altres aspectes relacionats amb el benestar,B
+C,Safety,Seguretat,
+C1,Safety risks or accidents in the workplace,Riscos o accidents laborals,C
+C2,"Social safety, harassment or bullying","Socialització segura, assetjament o bullying",C
+C3,Other safety-related,Altres aspectes relacionats amb la seguretat,C
+D,Classroom management,Gestió d'aula,
+D1,Teaching/learning techniques,Tècniques d'ensenyament/aprenentatge,D
+D2,Student support and attention,Suport i atenció a l'alumnat,D
+D3,Assessment,Avaluació,D
+D4,Curricular adaptations and specific learning needs,Adaptacions curriculars i necessitats educatives específiques,D
+E,Administration,Administració,
+E1,Information about the school,Informació del centre educatiu,E
+E2,Communications,Comunicacions,E
+E3,Regulations,Normativa,E
+E4,Calendar and key dates,Calendari i dates clau,E
+E5,Procurement of materials,Adquisició de materials,E
+F,Other,Altres,

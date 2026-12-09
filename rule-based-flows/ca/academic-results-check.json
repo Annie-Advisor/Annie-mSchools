@@ -1,0 +1,399 @@
+{
+  "id": "academic-results-check",
+  "title": "Seguiment de resultats acadèmics",
+  "language": "ca",
+  "variables": [
+    "first_name",
+    "agent_name",
+    "school_name"
+  ],
+  "reminders": [
+    {
+      "after_hours": 24,
+      "message": "Hola! Encara no he rebut el teu missatge. Si us plau, respon A o B per saber com estàs."
+    }
+  ],
+  "notes": "S'envia després d'una avaluació. Basat en el flux d'un institut de formació professional.",
+  "start": {
+    "message": "Hola {{first_name}}!\nSoc {{agent_name}}, el bot de suport de {{school_name}} 🤖. Espero que tot vagi bé.\n\nAquesta vegada m'agradaria saber com t'estan anant els resultats acadèmics, en general, per veure si et puc ajudar.\n\nTria la frase que t'identifiqui:\nA. Els resultats són satisfactoris i no necessito ajuda.\nB. Els resultats no són els esperats i necessito ajuda.\n\nSi us plau, contesta A o B 👌",
+    "fallback": "Ho sento, no t'entenc... Si us plau, respon A o B. 😇",
+    "save_answer_as": "results",
+    "options": [
+      {
+        "match": "A",
+        "label": "Results satisfactory",
+        "next": {
+          "message": "Genial! M'alegra saber que tot va bé. Recorda que si necessites ajuda pots parlar amb el teu tutor/a.\nEt desitjo un bon final de trimestre! 😊",
+          "end": true
+        }
+      },
+      {
+        "match": "B",
+        "label": "Results not as expected",
+        "next": {
+          "message": "Vaja, no t'amoïnis! Indica'm quin tipus de dificultats estàs tenint.\nA. Estudiar, fer treballs o deures.\nB. Benestar o motivació.\nC. Planificació del teu futur (acadèmic o professional).\nD. Diversos temes dels anteriors o alguna altra cosa.",
+          "fallback": "Ho sento, no t'entenc... Si us plau, respon A, B, C o D. 😇",
+          "save_answer_as": "difficulty_type",
+          "options": [
+            {
+              "match": "A",
+              "label": "Studying, assignments, homework",
+              "next": {
+                "message": "Gràcies! Podries especificar amb què necessites ajuda?\nA. Treballs i tasques per entregar.\nB. Deures.\nC. Eines o tècniques d'estudi.\nD. Altres ajudes per planificar i completar els estudis.",
+                "fallback": "Ho sento, no t'entenc... Si us plau, respon A, B, C o D. 😇",
+                "options": [
+                  {
+                    "match": "A",
+                    "label": "Assignments to hand in",
+                    "next": {
+                      "message": "Gràcies! El teu tutor/a es posarà en contacte amb tu per assessorar-te o orientar-te.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "assignments_homework",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "B",
+                    "label": "Homework",
+                    "next": {
+                      "message": "Gràcies! El teu tutor/a es posarà en contacte amb tu per assessorar-te o orientar-te.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "assignments_homework",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "C",
+                    "label": "Study tools or techniques",
+                    "next": {
+                      "message": "Gràcies! El teu tutor/a es posarà en contacte amb tu per assessorar-te o orientar-te.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "study_techniques",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "D",
+                    "label": "Other study help",
+                    "next": {
+                      "message": "Gràcies! El teu tutor/a es posarà en contacte amb tu per assessorar-te o orientar-te.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "studies_other",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "B",
+              "label": "Wellbeing or motivation",
+              "next": {
+                "message": "Moltes gràcies! Si us plau, especifica amb què necessites ajuda.\nA. Motivació o energia.\nB. Soledat, amistats o relacions.\nC. Organització del teu temps.\nD. No ho sé o altres.",
+                "fallback": "Ho sento, no t'entenc... Si us plau, respon A, B, C o D. 😇",
+                "options": [
+                  {
+                    "match": "A",
+                    "label": "Motivation or energy",
+                    "next": {
+                      "message": "Gràcies! La nostra orientadora contactarà amb tu.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "coping_stress",
+                        "provider": "counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "B",
+                    "label": "Loneliness, friendships, relationships",
+                    "next": {
+                      "message": "Gràcies! La nostra orientadora contactarà amb tu.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "belonging_loneliness",
+                        "provider": "counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "C",
+                    "label": "Organising time",
+                    "next": {
+                      "message": "Gràcies! El teu tutor/a es posarà en contacte amb tu per assessorar-te o orientar-te.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "organisation_work_habits",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "D",
+                    "label": "Don't know / other",
+                    "next": {
+                      "message": "Gràcies! La nostra orientadora contactarà amb tu.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "wellbeing_other",
+                        "provider": "counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "C",
+              "label": "Planning the future",
+              "next": {
+                "message": "Moltes gràcies! Podries especificar amb què necessites ajuda?\nA. Escollir en quin lloc m'agradaria treballar.\nB. Demostrar les meves capacitats.\nC. Buscar feina.\nD. Escollir què continuar estudiant.",
+                "fallback": "Ho sento, no t'entenc... Si us plau, respon A, B, C o D. 😇",
+                "options": [
+                  {
+                    "match": "A",
+                    "label": "Choosing where to work",
+                    "next": {
+                      "message": "Gràcies! El nostre orientador contactarà amb tu.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "work_and_goals",
+                        "provider": "careers counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "B",
+                    "label": "Showing my abilities",
+                    "next": {
+                      "message": "Gràcies! El nostre orientador contactarà amb tu.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "demonstrating_skills",
+                        "provider": "careers counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "C",
+                    "label": "Looking for a job",
+                    "next": {
+                      "message": "Gràcies! El nostre orientador contactarà amb tu.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "job_seeking",
+                        "provider": "careers counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "D",
+                    "label": "Choosing further studies",
+                    "next": {
+                      "message": "Gràcies! El nostre orientador contactarà amb tu.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "career_and_further_studies",
+                        "provider": "careers counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "D",
+              "label": "Several / other",
+              "next": {
+                "message": "Genial!\nT'agradaria parlar sobre les teves necessitats amb algú del centre?\nA. El meu tutor/a.\nB. La meva orientadora.\nC. No, no ho necessito. Gràcies per l'oferiment.",
+                "fallback": "Ho sento, no t'entenc... Si us plau, respon A, B o C. 😇",
+                "options": [
+                  {
+                    "match": "A",
+                    "label": "Tutor",
+                    "next": {
+                      "message": "Gràcies! El teu tutor/a es posarà en contacte amb tu per assessorar-te o orientar-te.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "other",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "B",
+                    "label": "Counsellor",
+                    "next": {
+                      "message": "Gràcies! La nostra orientadora contactarà amb tu.\nSi vols donar més informació, pots respondre aquest missatge.",
+                      "support_request": {
+                        "category": "other",
+                        "provider": "counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Gràcies per la teva resposta! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "C",
+                    "label": "No thanks",
+                    "next": {
+                      "message": "Moltes gràcies! Recorda que si necessites ajuda pots parlar amb el teu tutor/a. 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

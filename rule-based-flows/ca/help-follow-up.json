@@ -1,0 +1,104 @@
+{
+  "id": "help-follow-up",
+  "title": "Seguiment de l'ajuda (valoració 1–5)",
+  "language": "ca",
+  "variables": [
+    "first_name",
+    "agent_name"
+  ],
+  "reminders": [],
+  "notes": "S'envia uns dies després que s'hagi atès una sol·licitud de suport. La branca per tornar a obrir la sol·licitud (puntuació 1–2) és opcional.",
+  "start": {
+    "message": "Hola {{first_name}}!\nFa uns dies em vas comentar que necessitaves ajuda. Com valoraries l'ajuda que has rebut en una escala de l'1 al 5?\n\n1. No gaire útil.\n5. Molt útil.\n\nSalutacions, {{agent_name}} 🤖",
+    "fallback": "Ho sento, no t'entenc... Si us plau, respon 1, 2, 3, 4 o 5. 😇",
+    "save_answer_as": "help_rating",
+    "options": [
+      {
+        "match": "1",
+        "label": "1",
+        "next": {
+          "message": "Gràcies per la teva sinceritat. Sento que no t'hagi estat més útil. Vols que algú del centre torni a contactar amb tu?\nA. Sí, si us plau.\nB. No, gràcies.",
+          "fallback": "Ho sento, no t'entenc... Si us plau, respon A o B. 😇",
+          "options": [
+            {
+              "match": "A",
+              "label": "Yes, contact me again",
+              "next": {
+                "message": "Gràcies! Ho comunicaré i aviat es posaran en contacte amb tu.",
+                "support_request": {
+                  "category": "other",
+                  "provider": "same as original request",
+                  "follow_up": "none"
+                },
+                "end": true
+              }
+            },
+            {
+              "match": "B",
+              "label": "No",
+              "next": {
+                "message": "Gràcies! Recorda que em pots escriure sempre que ho necessitis. 😊",
+                "end": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "2",
+        "label": "2",
+        "next": {
+          "message": "Gràcies per la teva sinceritat. Sento que no t'hagi estat més útil. Vols que algú del centre torni a contactar amb tu?\nA. Sí, si us plau.\nB. No, gràcies.",
+          "fallback": "Ho sento, no t'entenc... Si us plau, respon A o B. 😇",
+          "options": [
+            {
+              "match": "A",
+              "label": "Yes, contact me again",
+              "next": {
+                "message": "Gràcies! Ho comunicaré i aviat es posaran en contacte amb tu.",
+                "support_request": {
+                  "category": "other",
+                  "provider": "same as original request",
+                  "follow_up": "none"
+                },
+                "end": true
+              }
+            },
+            {
+              "match": "B",
+              "label": "No",
+              "next": {
+                "message": "Gràcies! Recorda que em pots escriure sempre que ho necessitis. 😊",
+                "end": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "match": "3",
+        "label": "3",
+        "next": {
+          "message": "Gràcies per la teva resposta! M'alegra que t'hagi ajudat. Recorda que em pots escriure sempre que ho necessitis. 😊",
+          "end": true
+        }
+      },
+      {
+        "match": "4",
+        "label": "4",
+        "next": {
+          "message": "Gràcies per la teva resposta! M'alegra que t'hagi ajudat. Recorda que em pots escriure sempre que ho necessitis. 😊",
+          "end": true
+        }
+      },
+      {
+        "match": "5",
+        "label": "5",
+        "next": {
+          "message": "Gràcies per la teva resposta! M'alegra que t'hagi ajudat. Recorda que em pots escriure sempre que ho necessitis. 😊",
+          "end": true
+        }
+      }
+    ]
+  }
+}

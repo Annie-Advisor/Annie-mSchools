@@ -1,0 +1,399 @@
+{
+  "id": "academic-results-check",
+  "title": "Academic results check",
+  "language": "en",
+  "variables": [
+    "first_name",
+    "agent_name",
+    "school_name"
+  ],
+  "reminders": [
+    {
+      "after_hours": 24,
+      "message": "Hi! I haven't received your reply yet. Please reply A or B so I know how you're doing."
+    }
+  ],
+  "notes": "Sent after an evaluation period to students whose results may be dropping, or to a whole group. Based on one vocational school's flow.",
+  "start": {
+    "message": "Hi {{first_name}}!\nI'm {{agent_name}}, the support bot of {{school_name}} 🤖. I hope everything is going well.\n\nThis time I'd like to know how your academic results are going in general, to see if I can help.\n\nChoose the sentence that fits you best:\nA. My results are satisfactory and I don't need help.\nB. My results are not what I expected and I need help.\n\nPlease reply A or B 👌",
+    "fallback": "Sorry, I didn't understand... Please reply A or B. 😇",
+    "save_answer_as": "results",
+    "options": [
+      {
+        "match": "A",
+        "label": "Results satisfactory",
+        "next": {
+          "message": "Great! I'm glad to hear everything is going well. Remember that if you need help, you can talk to your tutor.\nHave a good end of term! 😊",
+          "end": true
+        }
+      },
+      {
+        "match": "B",
+        "label": "Results not as expected",
+        "next": {
+          "message": "Don't worry! Tell me what kind of difficulties you're having.\nA. Studying, doing assignments or homework.\nB. Wellbeing or motivation.\nC. Planning my future (studies or work).\nD. Several of these, or something else.",
+          "fallback": "Sorry, I didn't understand... Please reply A, B, C or D. 😇",
+          "save_answer_as": "difficulty_type",
+          "options": [
+            {
+              "match": "A",
+              "label": "Studying, assignments, homework",
+              "next": {
+                "message": "Thanks! Could you tell me what you need help with?\nA. Assignments and tasks to hand in.\nB. Homework.\nC. Study tools or techniques.\nD. Other help to plan and complete my studies.",
+                "fallback": "Sorry, I didn't understand... Please reply A, B, C or D. 😇",
+                "options": [
+                  {
+                    "match": "A",
+                    "label": "Assignments to hand in",
+                    "next": {
+                      "message": "Thanks! Your tutor will contact you to advise you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "assignments_homework",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "B",
+                    "label": "Homework",
+                    "next": {
+                      "message": "Thanks! Your tutor will contact you to advise you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "assignments_homework",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "C",
+                    "label": "Study tools or techniques",
+                    "next": {
+                      "message": "Thanks! Your tutor will contact you to advise you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "study_techniques",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "D",
+                    "label": "Other study help",
+                    "next": {
+                      "message": "Thanks! Your tutor will contact you to advise you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "studies_other",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "B",
+              "label": "Wellbeing or motivation",
+              "next": {
+                "message": "Thank you! Please tell me what you need help with.\nA. Motivation or energy.\nB. Loneliness, friendships or relationships.\nC. Organising my time.\nD. I don't know, or something else.",
+                "fallback": "Sorry, I didn't understand... Please reply A, B, C or D. 😇",
+                "options": [
+                  {
+                    "match": "A",
+                    "label": "Motivation or energy",
+                    "next": {
+                      "message": "Thanks! Our counsellor will contact you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "coping_stress",
+                        "provider": "counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "B",
+                    "label": "Loneliness, friendships, relationships",
+                    "next": {
+                      "message": "Thanks! Our counsellor will contact you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "belonging_loneliness",
+                        "provider": "counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "C",
+                    "label": "Organising time",
+                    "next": {
+                      "message": "Thanks! Your tutor will contact you to advise you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "organisation_work_habits",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "D",
+                    "label": "Don't know / other",
+                    "next": {
+                      "message": "Thanks! Our counsellor will contact you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "wellbeing_other",
+                        "provider": "counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "C",
+              "label": "Planning the future",
+              "next": {
+                "message": "Thank you! Could you tell me what you need help with?\nA. Choosing where I would like to work.\nB. Showing what I'm capable of.\nC. Looking for a job.\nD. Choosing what to study next.",
+                "fallback": "Sorry, I didn't understand... Please reply A, B, C or D. 😇",
+                "options": [
+                  {
+                    "match": "A",
+                    "label": "Choosing where to work",
+                    "next": {
+                      "message": "Thanks! Our careers counsellor will contact you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "work_and_goals",
+                        "provider": "careers counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "B",
+                    "label": "Showing my abilities",
+                    "next": {
+                      "message": "Thanks! Our careers counsellor will contact you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "demonstrating_skills",
+                        "provider": "careers counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "C",
+                    "label": "Looking for a job",
+                    "next": {
+                      "message": "Thanks! Our careers counsellor will contact you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "job_seeking",
+                        "provider": "careers counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "D",
+                    "label": "Choosing further studies",
+                    "next": {
+                      "message": "Thanks! Our careers counsellor will contact you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "career_and_further_studies",
+                        "provider": "careers counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "match": "D",
+              "label": "Several / other",
+              "next": {
+                "message": "Great!\nWould you like to talk about your needs with someone at school?\nA. My tutor.\nB. The school counsellor.\nC. No, I don't need to. Thanks for the offer.",
+                "fallback": "Sorry, I didn't understand... Please reply A, B or C. 😇",
+                "options": [
+                  {
+                    "match": "A",
+                    "label": "Tutor",
+                    "next": {
+                      "message": "Thanks! Your tutor will contact you to advise you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "other",
+                        "provider": "tutor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "B",
+                    "label": "Counsellor",
+                    "next": {
+                      "message": "Thanks! Our counsellor will contact you.\nIf you want to add more information, you can reply to this message.",
+                      "support_request": {
+                        "category": "other",
+                        "provider": "counsellor",
+                        "follow_up": "likert"
+                      },
+                      "options": [
+                        {
+                          "match": "*",
+                          "label": "any reply",
+                          "next": {
+                            "message": "Thanks for your reply! 😊",
+                            "end": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "match": "C",
+                    "label": "No thanks",
+                    "next": {
+                      "message": "Thank you! Remember that if you need help, you can talk to your tutor. 😊",
+                      "end": true
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

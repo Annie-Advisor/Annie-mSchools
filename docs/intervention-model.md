@@ -53,6 +53,11 @@ Each school filled in a structured preparation task before anything was built. U
 - How many nudges, when, and to which groups? Who writes and approves the wording?
 
 ### 2. Build and test
+**Run student co-creation workshops (strongly recommended)**
+- Methodology: Students work in small teams. They received an introduction to AI and LLMs, including best practices and important safety considerations. They identified their everyday needs and challenges as students. Based on these needs, they built their own Annie modules, writing prompts and testing the conversations. Finally, they shared their findings and learnings.
+- Purpose and outcomes: Familiarise students with AI technology, Annie and how it works, promoting responsible and safe use. Help school staff and the Annie team better understand students’ needs, academic concerns, when and where they need the most support throughout the school year, and other areas where additional support could be valuable. Use these insights to inform the design and refinement of the bots (see next steps).
+
+**Iteratively build and test the bot**
 - Build the agent from `../ai-student-agent/` (or the flows from `../rule-based-flows/`).
 - Staff test a version and give feedback.
 - Run a fixed test set (the pilot used 48 example student messages) and have staff check every answer for relevance, accuracy and ethics.
